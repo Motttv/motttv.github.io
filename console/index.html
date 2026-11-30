@@ -1,7 +1,88 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Console</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editable Script Runner</title>
+  <style>
+    body { font: 16px sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 220px; font: 14px monospace; }
+    #console { background: #111; color: #eee; padding: 1rem; min-height: 120px; white-space: pre-wrap; overflow-wrap: anywhere; font: 14px monospace; }
+    .line { margin: 0 0 .35rem; }
+    .type { color: #8ab4f8; }
+    .error { color: #ff7777; }
+    .warn { color: #ffd166; }
+  </style>
 </head>
 <body>
-  <h1>Console</h1>
+  <label for="script">JavaScript to run:</label>
+  <textarea id="script">console.log(prompt("what should it print"));</textarea>
+  <button id="run">Run script</button>
+  <button id="clear">Clear console</button>
+
+  <h2>Console</h2>
+  <div id="console" aria-live="polite"></div>
+
+  <script>
+    const output = document.getElementById("console");
+
+    function describe(value) {
+      if (value === null) return ["null", "null"];
+      if (value === undefined) return ["undefined", "undefined"];
+      if (typeof value === "string") return ["string", JSON.stringify(value)];
+      if (typeof value === "number") return ["number", String(value)];
+      if (typeof value === "boolean") return ["boolean", String(value)];
+      if (typeof value === "bigint") return ["bigint", `${value}n`];
+      if (typeof value === "symbol") return ["symbol", String(value)];
+      if (typeof value === "function") return ["function", value.toString()];
+      if (value instanceof Error) return ["error", value.stack || `${value.name}: ${value.message}`];
+
+      try {
+        return [Array.isArray(value) ? "array" : "object", JSON.stringify(value, null, 2)];
+      } catch {
+        return [Array.isArray(value) ? "array" : "object", String(value)];
+      }
+    }
+
+    function writeToConsole(level, values) {
+      const line = document.createElement("div");
+      line.className = `line ${level === "error" ? "error" : level === "warn" ? "warn" : ""}`;
+
+      for (const value of values) {
+        const [type, text] = describe(value);
+        const part = document.createElement("span");
+        part.innerHTML = `<span class="type">[${type}]</span> `;
+        part.appendChild(document.createTextNode(text + " "));
+        line.appendChild(part);
+      }
+
+      output.appendChild(line);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    document.getElementById("run").addEventListener("click", () => {
+      output.replaceChildren();
+
+      const scriptConsole = {
+        log: (...values) => writeToConsole("log", values),
+        info: (...values) => writeToConsole("log", values),
+        debug: (...values) => writeToConsole("log", values),
+        warn: (...values) => writeToConsole("warn", values),
+        error: (...values) => writeToConsole("error", values),
+        table: value => writeToConsole("log", [value]),
+        dir: value => writeToConsole("log", [value])
+      };
+
+      try {
+        new Function("console", document.getElementById("script").value)(scriptConsole);
+      } catch (error) {
+        writeToConsole("error", [error]);
+      }
+    });
+
+    document.getElementById("clear").addEventListener("click", () => {
+      output.replaceChildren();
+    });
+  </script>
 </body>
+</html>
