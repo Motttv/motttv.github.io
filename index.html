@@ -4,8 +4,30 @@
 </head>
 <body>
   <h1>Mot ttv Hub</h1>
-  <h3>Console <a href="./console">https://motttv.github.io/console</a></h3>
-  <h3>AI <a href="./ai">https://motttv.github.io/ai</a></h3>
-  <h3>Proxy <a href="./proxy">https://motttv.github.io/proxy</a></h3>
-  <h3>Games <a href="./games">https://motttv.github.io/games</a></h3>
+  <div id="sites"></div>
+
+  <script>
+    fetch("./sites.json")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load sites.json");
+        return response.json();
+      })
+      .then(sites => {
+        const container = document.getElementById("sites");
+
+        for (const [name, path] of Object.entries(sites)) {
+          const heading = document.createElement("h3");
+          const link = document.createElement("a");
+
+          link.href = `./${path}`;
+          link.textContent = `https://motttv.github.io/${path}`;
+
+          heading.append(name + " ", link);
+          container.appendChild(heading);
+        }
+      })
+      .catch(error => {
+        document.getElementById("sites").textContent = error.message;
+      });
+  </script>
 </body>
