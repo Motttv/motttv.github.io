@@ -16,7 +16,12 @@
 </head>
 <body>
   <label for="script">JavaScript Input:</label>
-  <textarea id="script">console.log(prompt("what should it print"));</textarea>
+  <textarea id="script">index = 100;
+
+while (Number.isInteger(index) && (index > 0)) {
+   index = index - 1;
+   console.log("Hello " + index);
+};</textarea>
   <button id="run">Run script</button>
   <button id="clear">Clear console</button>
 
