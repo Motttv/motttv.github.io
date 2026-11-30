@@ -16,12 +16,14 @@
 </head>
 <body>
   <label for="script">JavaScript Input:</label>
-  <textarea id="script">index = Number(prompt("How many loops?"));
+  <textarea id="script">const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+index = Number(prompt("How many loops?"));
 text = prompt("What should it print?");
 
 while (Number.isInteger(index) && (index > 0)) {
-   index = index - 1;
-   console.log(text + " " + index);
+  index = index - 1;
+  await wait(100); // wait 0.1 second.
+  console.log(text + " " + index);
 };</textarea>
   <button id="run">Run script</button>
   <button id="clear">Clear console</button>
