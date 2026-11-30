@@ -4,4 +4,30 @@
 </head>
 <body>
   <h1>Games</h1>
+  <div id="sites"></div>
+
+  <script>
+    fetch("./sites.json")
+      .then(response => {
+        if (!response.ok) throw new Error("Could not load sites.json");
+        return response.json();
+      })
+      .then(sites => {
+        const container = document.getElementById("sites");
+
+        for (const [name, path] of Object.entries(sites)) {
+          const heading = document.createElement("h3");
+          const link = document.createElement("a");
+
+          link.href = `./${path}`;
+          link.textContent = `https://motttv.github.io/games/${path}`;
+
+          heading.append(name + " ", link);
+          container.appendChild(heading);
+        }
+      })
+      .catch(error => {
+        document.getElementById("sites").textContent = error.message;
+      });
+  </script>
 </body>
