@@ -19,8 +19,8 @@
           const heading = document.createElement("h3");
           const link = document.createElement("a");
 
-          link.href = `./${path}`;
-          link.textContent = `https://motttv.github.io/games/${path}`;
+          link.href = path;
+          link.textContent = path;
 
           heading.append(name + " ", link);
           container.appendChild(heading);
