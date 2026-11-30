@@ -1,7 +1,7 @@
 {
-  "Console":"console",
   "AI":"ai",
   "Proxy":"proxy",
   "Games":"games",
-  "Movies":"movies"
+  "Movies":"movies",
+  "Console":"console",
 }
