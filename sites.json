@@ -1,5 +1,6 @@
 {
   "Console":"console",
   "AI":"ai",
-  "Proxy":"proxy"
+  "Proxy":"proxy",
+  "Games":"games"
 }
